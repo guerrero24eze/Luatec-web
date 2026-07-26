@@ -1,0 +1,187 @@
+// =========================================================
+// LUATEC — Hero + elemento signature: "pila de capas"
+// =========================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.hero {
+  position: relative;
+  background: linear-gradient(180deg, $white 0%, $ice 100%);
+  overflow: hidden;
+  padding-block: $space-7 $space-8;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    @include layer-texture($line, 30px);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  &__inner {
+    @include container;
+    position: relative;
+    display: grid;
+    gap: $space-6;
+    align-items: center;
+
+    @include respond(lg) {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: $space-7;
+    }
+  }
+
+  &__title {
+    margin-bottom: $space-4;
+
+    .hero__accent {
+      color: $bright;
+      position: relative;
+    }
+  }
+
+  &__lead {
+    font-size: $fs-lg;
+    max-width: 46ch;
+    margin-bottom: $space-5;
+  }
+
+  &__actions {
+    @include flex(flex-start, center, $space-3);
+    flex-wrap: wrap;
+  }
+
+  &__meta {
+    @include flex(flex-start, center, $space-5);
+    flex-wrap: wrap;
+    margin-top: $space-6;
+    padding-top: $space-5;
+    border-top: $border-width solid $line;
+  }
+
+  &__meta-item {
+    strong {
+      display: block;
+      font-family: $font-display;
+      font-size: 1.6rem;
+      color: $navy;
+    }
+    span {
+      @include annotation;
+      color: $slate;
+    }
+  }
+}
+
+// --- Visual: objeto construyéndose capa por capa ---
+.print-visual {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  max-width: 440px;
+  margin-inline: auto;
+  border: $border-width solid $line;
+  border-radius: $radius-lg;
+  background: $white;
+  box-shadow: $shadow-lg;
+  @include blueprint-corners($bright, 18px, 2px);
+
+  &::before, &::after { opacity: 1; }
+
+  &__frame {
+    position: absolute;
+    inset: $space-4;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  &__object {
+    width: 62%;
+    height: 78%;
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 3px;
+  }
+
+  &__layer {
+    width: 100%;
+    background: linear-gradient(180deg, $bright-soft, $blue);
+    border-radius: 3px;
+    transform-origin: bottom;
+    animation: layerRise 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    opacity: 0;
+  }
+
+  // Silueta tipo florero: cada capa con distinto ancho / alineación central
+  @for $i from 1 through 14 {
+    &__layer:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.14}s;
+    }
+  }
+
+  &__nozzle {
+    position: absolute;
+    top: 6%;
+    left: 50%;
+    width: 26px;
+    height: 26px;
+    transform: translateX(-50%);
+    animation: nozzleMove 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+
+    svg { width: 100%; height: 100%; }
+  }
+
+  &__hud {
+    position: absolute;
+    left: $space-3;
+    bottom: $space-3;
+    @include annotation;
+    color: $blue;
+    background: rgba($white, 0.9);
+    padding: 4px 10px;
+    border: $border-width solid $line;
+    border-radius: $radius-sm;
+  }
+
+  &__hud-alt {
+    position: absolute;
+    right: $space-3;
+    top: $space-3;
+    @include annotation;
+    color: $blue;
+    background: rgba($white, 0.9);
+    padding: 4px 10px;
+    border: $border-width solid $line;
+    border-radius: $radius-sm;
+  }
+}
+
+@keyframes layerRise {
+  0%   { opacity: 0; transform: scaleY(0); }
+  8%   { opacity: 1; transform: scaleY(1); }
+  85%  { opacity: 1; transform: scaleY(1); }
+  95%  { opacity: 0; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(0); }
+}
+
+@keyframes nozzleMove {
+  0%   { top: 92%; opacity: 0; }
+  5%   { opacity: 1; }
+  90%  { top: 8%; opacity: 1; }
+  100% { top: 6%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print-visual__layer {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: scaleY(1) !important;
+  }
+  .print-visual__nozzle {
+    animation: none !important;
+    top: 8% !important;
+    opacity: 1 !important;
+  }
+}

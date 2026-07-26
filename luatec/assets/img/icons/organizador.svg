@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#1B4F91" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ícono de organizador impreso en 3D">
+  <rect x="12" y="24" width="40" height="26" rx="2"/>
+  <line x1="12" y1="34" x2="52" y2="34"/>
+  <line x1="26" y1="24" x2="26" y2="50"/>
+  <line x1="38" y1="34" x2="38" y2="50"/>
+  <path d="M18 24 L18 16 C18 14 19.5 12.5 21.5 12.5 L42.5 12.5 C44.5 12.5 46 14 46 16 L46 24"/>
+</svg>

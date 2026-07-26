@@ -1,0 +1,116 @@
+// =========================================================
+// LUATEC — Mixins
+// =========================================================
+@use 'variables' as *;
+
+// Responsive: mobile-first
+@mixin respond($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: $bp-sm) { @content; }
+  } @else if $breakpoint == md {
+    @media (min-width: $bp-md) { @content; }
+  } @else if $breakpoint == lg {
+    @media (min-width: $bp-lg) { @content; }
+  } @else if $breakpoint == xl {
+    @media (min-width: $bp-xl) { @content; }
+  }
+}
+
+// Flex helpers
+@mixin flex($justify: flex-start, $align: stretch, $gap: 0, $direction: row) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
+
+// Contenedor centrado tipo "hoja de plano"
+@mixin container {
+  width: min(100% - #{$space-5}, #{$container-max});
+  margin-inline: auto;
+}
+
+// Etiqueta tipo anotación técnica (mono, mayúsculas, tracking)
+@mixin annotation {
+  font-family: $font-mono;
+  font-size: $fs-xs;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: $fw-medium;
+}
+
+// Esquinas de plano técnico (marcas en las 4 puntas)
+@mixin blueprint-corners($color: $bright, $size: 14px, $thickness: 2px) {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: $size;
+    height: $size;
+    border-color: $color;
+    opacity: 0;
+    transition: opacity $transition-base, transform $transition-base;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: -1px;
+    left: -1px;
+    border-top: $thickness solid $color;
+    border-left: $thickness solid $color;
+    transform: translate(4px, 4px);
+  }
+
+  &::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: $thickness solid $color;
+    border-right: $thickness solid $color;
+    transform: translate(-4px, -4px);
+  }
+
+  &:hover::before,
+  &:hover::after,
+  &:focus-within::before,
+  &:focus-within::after {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+// Botón base
+@mixin button-reset {
+  border: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+// Truncar texto a N líneas
+@mixin line-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Foco accesible visible
+@mixin focus-ring {
+  outline: 2px solid $bright;
+  outline-offset: 3px;
+}
+
+// Franjas diagonales sutiles tipo trama de impresión (background)
+@mixin layer-texture($color: $line, $size: 26px) {
+  background-image: repeating-linear-gradient(
+    0deg,
+    $color 0,
+    $color 1px,
+    transparent 1px,
+    transparent $size
+  );
+}

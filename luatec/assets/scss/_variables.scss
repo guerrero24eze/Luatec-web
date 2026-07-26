@@ -1,0 +1,76 @@
+// =========================================================
+// LUATEC — Variables globales
+// Paleta "blueprint": azules técnicos + blanco de plano
+// =========================================================
+
+// --- Colores de marca (navy tomado del logo real de LUATEC) ---
+$navy:        #020D5C; // fondo oscuro / header / footer
+$blue:        #1B4F91; // azul primario de marca
+$bright:      #2F8FFF; // acento, CTA, links, hover
+$bright-soft: #4EA1FF; // variante clara del acento
+$ice:         #EAF2FB; // fondo claro alterno
+$white:       #FFFFFF;
+$ink:         #14213D; // texto principal
+$slate:       #52697F; // texto secundario / muted
+$line:        rgba(27, 79, 145, 0.16); // líneas de plano técnico
+$success:     #2FA97E;
+$warning:     #E0A72E;
+$danger:      #E0473E;
+
+// --- Escala tipográfica ---
+$font-display: 'Space Grotesk', 'Segoe UI', Arial, sans-serif;
+$font-body:    'Inter', 'Segoe UI', Arial, sans-serif;
+$font-mono:    'JetBrains Mono', 'Courier New', monospace;
+
+$fs-base:   1rem;
+$fs-sm:     0.875rem;
+$fs-xs:     0.75rem;
+$fs-lg:     1.125rem;
+$fs-h1:     clamp(2.4rem, 5vw, 4.2rem);
+$fs-h2:     clamp(1.9rem, 3.6vw, 2.75rem);
+$fs-h3:     clamp(1.35rem, 2.2vw, 1.75rem);
+$fs-h4:     1.15rem;
+
+$fw-regular: 400;
+$fw-medium:  500;
+$fw-semibold: 600;
+$fw-bold:    700;
+
+// --- Espaciado (escala de 8px, como una grilla de impresión) ---
+$space-1: 0.5rem;
+$space-2: 0.75rem;
+$space-3: 1rem;
+$space-4: 1.5rem;
+$space-5: 2rem;
+$space-6: 3rem;
+$space-7: 4.5rem;
+$space-8: 6.5rem;
+
+// --- Bordes y radios ---
+$radius-sm: 4px;
+$radius-md: 10px;
+$radius-lg: 18px;
+$border-width: 1px;
+
+// --- Sombras ---
+$shadow-sm: 0 2px 10px rgba(10, 38, 71, 0.06);
+$shadow-md: 0 10px 30px rgba(10, 38, 71, 0.12);
+$shadow-lg: 0 20px 45px rgba(10, 38, 71, 0.18);
+
+// --- Contenedor ---
+$container-max: 1200px;
+
+// --- Breakpoints (alineados a Bootstrap) ---
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 992px;
+$bp-xl: 1200px;
+
+// --- Transiciones ---
+$transition-fast: 0.18s ease;
+$transition-base: 0.3s ease;
+$transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+
+// --- z-index ---
+$z-header: 1000;
+$z-overlay: 1100;

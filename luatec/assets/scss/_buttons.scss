@@ -1,0 +1,96 @@
+// =========================================================
+// LUATEC — Botones (con %placeholder + @extend)
+// =========================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+%btn-base {
+  @include button-reset;
+  @include annotation;
+  @include flex(center, center, $space-1);
+  padding: 0.9rem 1.6rem;
+  border-radius: $radius-sm;
+  text-align: center;
+  transition: transform $transition-fast, background $transition-base, color $transition-base, border-color $transition-base, box-shadow $transition-base;
+  border: $border-width solid transparent;
+  white-space: nowrap;
+}
+
+.btn {
+  @extend %btn-base;
+
+  &--primary {
+    @extend %btn-base;
+    background: $bright;
+    color: $white;
+    box-shadow: 0 8px 20px rgba(47, 143, 255, 0.32);
+
+    &:hover, &:focus-visible {
+      background: $blue;
+      color: $white;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(27, 79, 145, 0.36);
+    }
+  }
+
+  &--outline {
+    @extend %btn-base;
+    background: transparent;
+    color: $navy;
+    border-color: $navy;
+
+    &:hover, &:focus-visible {
+      background: $navy;
+      color: $white;
+      transform: translateY(-2px);
+    }
+  }
+
+  &--ghost {
+    @extend %btn-base;
+    background: transparent;
+    color: $bright;
+    border-color: rgba($bright, 0.4);
+
+    &:hover, &:focus-visible {
+      background: rgba($bright, 0.1);
+      border-color: $bright;
+    }
+  }
+
+  &--light {
+    @extend %btn-base;
+    background: $white;
+    color: $navy;
+
+    &:hover, &:focus-visible {
+      background: $ice;
+      transform: translateY(-2px);
+    }
+  }
+
+  &--block {
+    width: 100%;
+  }
+
+  &--sm {
+    padding: 0.6rem 1.1rem;
+    font-size: 0.7rem;
+  }
+}
+
+// Link con flecha (acción secundaria tipo "ver más")
+.link-arrow {
+  @include annotation;
+  @include flex(flex-start, center, 6px);
+  color: $blue;
+
+  &__icon {
+    transition: transform $transition-base;
+  }
+
+  &:hover &__icon,
+  &:focus-visible &__icon {
+    transform: translateX(4px);
+  }
+}

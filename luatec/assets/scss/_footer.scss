@@ -1,0 +1,107 @@
+// =========================================================
+// LUATEC — Footer
+// =========================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.site-footer {
+  background: $navy;
+  color: rgba($ice, 0.75);
+  padding-block: $space-7 $space-4;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    @include layer-texture(rgba($bright, 0.05), 22px);
+    pointer-events: none;
+  }
+
+  &__inner {
+    @include container;
+    position: relative;
+    display: grid;
+    gap: $space-6;
+    grid-template-columns: 1fr;
+
+    @include respond(md) {
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    }
+  }
+
+  &__brand {
+    max-width: 300px;
+
+    p { color: rgba($ice, 0.65); margin-top: $space-3; }
+  }
+
+  &__logo-mark {
+    height: 44px;
+    width: auto;
+    background: $white;
+    padding: $space-1 $space-3;
+    border-radius: $radius-sm;
+    margin-bottom: $space-3;
+  }
+
+  &__title {
+    @include annotation;
+    color: $bright-soft;
+    margin-bottom: $space-3;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  &__link {
+    color: rgba($ice, 0.75);
+
+    &:hover, &:focus-visible {
+      color: $white;
+    }
+  }
+
+  &__social {
+    display: flex;
+    gap: $space-2;
+    margin-top: $space-4;
+  }
+
+  &__social-link {
+    @include flex(center, center);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: $border-width solid rgba($bright-soft, 0.4);
+    color: $bright-soft;
+    transition: background $transition-base, transform $transition-base;
+
+    svg { width: 18px; height: 18px; }
+
+    &:hover, &:focus-visible {
+      background: $bright;
+      color: $white;
+      transform: translateY(-3px);
+    }
+  }
+
+  &__bottom {
+    @include container;
+    position: relative;
+    margin-top: $space-6;
+    padding-top: $space-4;
+    border-top: $border-width solid rgba($bright-soft, 0.15);
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    justify-content: space-between;
+    font-size: $fs-xs;
+    font-family: $font-mono;
+    color: rgba($ice, 0.5);
+  }
+}

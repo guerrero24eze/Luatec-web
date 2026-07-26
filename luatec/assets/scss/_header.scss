@@ -1,0 +1,146 @@
+// =========================================================
+// LUATEC — Header / navegación
+// =========================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  background: rgba($white, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: $border-width solid $line;
+
+  &__inner {
+    @include container;
+    @include flex(space-between, center);
+    min-height: 76px;
+  }
+}
+
+.brand {
+  @include flex(flex-start, center, $space-2);
+
+  &__mark {
+    height: 46px;
+    width: auto;
+  }
+}
+
+.nav-luatec {
+  @include flex(flex-start, center, $space-6);
+
+  &__list {
+    display: none;
+    align-items: center;
+    gap: $space-5;
+
+    @include respond(lg) {
+      display: flex;
+    }
+  }
+
+  &__link {
+    @include annotation;
+    color: $navy;
+    position: relative;
+    padding-block: $space-1;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: $bright;
+      transition: width $transition-base;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $bright;
+
+      &::after { width: 100%; }
+    }
+
+    &[aria-current='page'] {
+      color: $bright;
+
+      &::after { width: 100%; }
+    }
+  }
+}
+
+.nav-cta {
+  display: none;
+
+  @include respond(lg) {
+    display: inline-flex;
+  }
+}
+
+// --- Botón hamburguesa (mobile) ---
+.nav-toggle {
+  @include button-reset;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  border: $border-width solid $line;
+  border-radius: $radius-sm;
+  align-items: center;
+
+  @include respond(lg) {
+    display: none;
+  }
+
+  span {
+    width: 20px;
+    height: 2px;
+    background: $navy;
+    transition: transform $transition-base, opacity $transition-base;
+  }
+
+  &[aria-expanded='true'] {
+    span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    span:nth-child(2) { opacity: 0; }
+    span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  }
+}
+
+// --- Menú mobile desplegable ---
+.nav-mobile {
+  max-height: 0;
+  overflow: hidden;
+  background: $white;
+  border-bottom: $border-width solid $line;
+  transition: max-height $transition-slow;
+
+  &.is-open {
+    max-height: 480px;
+  }
+
+  &__list {
+    @include container;
+    padding-block: $space-4;
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__link {
+    @include annotation;
+    color: $navy;
+    font-size: $fs-sm;
+
+    &[aria-current='page'] { color: $bright; }
+  }
+
+  @include respond(lg) {
+    display: none;
+  }
+}

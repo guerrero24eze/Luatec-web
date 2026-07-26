@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#1B4F91" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ícono de pieza técnica y prototipo impreso en 3D">
+  <path d="M32 10 L38 14 L38 22 L32 26 L26 22 L26 14 Z"/>
+  <circle cx="32" cy="18" r="3.5"/>
+  <path d="M32 26 L32 34"/>
+  <path d="M20 40 L44 40 L38 54 L26 54 Z"/>
+  <line x1="26" y1="47" x2="38" y2="47"/>
+</svg>

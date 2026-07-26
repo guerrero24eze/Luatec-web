@@ -1,0 +1,180 @@
+// =========================================================
+// LUATEC — Base / Reset / Tipografía global
+// =========================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// --- Reset básico ---
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: $font-body;
+  font-size: $fs-base;
+  font-weight: $fw-regular;
+  line-height: 1.65;
+  color: $ink;
+  background-color: $white;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: $blue;
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover,
+  &:focus-visible {
+    color: $bright;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  @include focus-ring;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  color: $navy;
+  line-height: 1.15;
+  margin: 0 0 $space-3;
+  font-weight: $fw-semibold;
+}
+
+h1 { font-size: $fs-h1; font-weight: $fw-bold; letter-spacing: -0.01em; }
+h2 { font-size: $fs-h2; }
+h3 { font-size: $fs-h3; }
+h4 { font-size: $fs-h4; }
+
+p {
+  margin: 0 0 $space-3;
+  color: $slate;
+
+  &:last-child { margin-bottom: 0; }
+}
+
+// --- Selección de texto con la identidad de marca ---
+::selection {
+  background-color: $bright;
+  color: $white;
+}
+
+// --- Utilidades ---
+.container-luatec {
+  @include container;
+}
+
+.eyebrow {
+  @include annotation;
+  color: $bright;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  margin-bottom: $space-2;
+
+  &::before {
+    content: '';
+    width: 22px;
+    height: 2px;
+    background: $bright;
+    display: inline-block;
+  }
+}
+
+.text-slate { color: $slate; }
+.text-bright { color: $bright; }
+
+.section {
+  padding-block: $space-7;
+
+  &--ice {
+    background: $ice;
+  }
+
+  &--navy {
+    background: $navy;
+    color: $ice;
+
+    h2, h3, h4 { color: $white; }
+    p { color: rgba($ice, 0.78); }
+  }
+}
+
+.section__head {
+  max-width: 640px;
+  margin-bottom: $space-6;
+
+  &--center {
+    margin-inline: auto;
+    text-align: center;
+
+    .eyebrow { justify-content: center; }
+  }
+}
+
+.visually-hidden-luatec {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Skip link de accesibilidad
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: $navy;
+  color: $white;
+  padding: $space-2 $space-3;
+  z-index: 2000;
+  border-radius: 0 0 $radius-sm 0;
+
+  &:focus {
+    left: 0;
+  }
+}

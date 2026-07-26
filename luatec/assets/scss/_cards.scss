@@ -1,0 +1,208 @@
+// =========================================================
+// LUATEC — Tarjetas (productos, proceso, valores)
+// =========================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// --- Tarjeta de producto ---
+.product-card {
+  @include blueprint-corners($bright, 16px, 2px);
+  background: $white;
+  border: $border-width solid $line;
+  border-radius: $radius-md;
+  padding: $space-5;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform $transition-base, box-shadow $transition-base, border-color $transition-base;
+
+  &:hover, &:focus-within {
+    transform: translateY(-6px);
+    box-shadow: $shadow-md;
+    border-color: rgba($bright, 0.35);
+  }
+
+  &__icon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: $space-4;
+    padding: $space-2;
+    background: $ice;
+    border-radius: $radius-sm;
+  }
+
+  &__category {
+    @include annotation;
+    color: $bright;
+    margin-bottom: $space-1;
+  }
+
+  &__title {
+    font-size: 1.2rem;
+    margin-bottom: $space-2;
+  }
+
+  &__desc {
+    flex-grow: 1;
+    font-size: $fs-sm;
+  }
+
+  &__meta {
+    @include flex(space-between, center);
+    margin-top: $space-4;
+    padding-top: $space-3;
+    border-top: $border-width dashed $line;
+    font-family: $font-mono;
+    font-size: $fs-xs;
+    color: $slate;
+  }
+
+  &__price {
+    font-family: $font-display;
+    font-weight: $fw-semibold;
+    color: $navy;
+    font-size: 1.05rem;
+
+    span {
+      font-family: $font-mono;
+      font-weight: $fw-regular;
+      font-size: $fs-xs;
+      color: $slate;
+    }
+  }
+
+  &__footer {
+    margin-top: $space-4;
+  }
+}
+
+// --- Tarjeta de paso de proceso (numerada: secuencia real) ---
+.step-card {
+  position: relative;
+  background: rgba($white, 0.04);
+  border: $border-width solid rgba($bright-soft, 0.22);
+  border-radius: $radius-md;
+  padding: $space-5;
+  height: 100%;
+
+  &__number {
+    @include annotation;
+    display: inline-flex;
+    color: $bright-soft;
+    margin-bottom: $space-3;
+  }
+
+  &__icon {
+    width: 46px;
+    height: 46px;
+    margin-bottom: $space-3;
+  }
+
+  &__title {
+    color: $white;
+    font-size: 1.1rem;
+    margin-bottom: $space-2;
+  }
+
+  &__desc {
+    color: rgba($ice, 0.72);
+    font-size: $fs-sm;
+    margin: 0;
+  }
+}
+
+// --- Tarjeta de valor / feature ---
+.feature-card {
+  padding: $space-4;
+  height: 100%;
+
+  &__icon {
+    @include flex(center, center);
+    width: 52px;
+    height: 52px;
+    border-radius: $radius-sm;
+    background: $ice;
+    color: $blue;
+    margin-bottom: $space-3;
+
+    svg { width: 26px; height: 26px; }
+  }
+
+  &__title {
+    font-size: 1.05rem;
+    margin-bottom: $space-1;
+  }
+
+  &__desc {
+    font-size: $fs-sm;
+    margin: 0;
+  }
+}
+
+// --- Tarjeta de material ---
+.material-card {
+  border: $border-width solid $line;
+  border-radius: $radius-md;
+  padding: $space-4;
+  height: 100%;
+  text-align: center;
+  transition: border-color $transition-base, transform $transition-base;
+
+  &:hover { border-color: $bright; transform: translateY(-4px); }
+
+  &__swatch {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    margin-inline: auto $space-3;
+    border: 3px solid $white;
+    box-shadow: 0 0 0 2px $line;
+  }
+
+  &__name {
+    font-family: $font-display;
+    font-weight: $fw-semibold;
+    color: $navy;
+    margin-bottom: $space-1;
+  }
+
+  &__desc {
+    font-size: $fs-xs;
+    margin: 0;
+  }
+}
+
+// --- Badge / etiqueta ---
+.badge-luatec {
+  @include annotation;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: rgba($bright, 0.1);
+  color: $blue;
+  border: $border-width solid rgba($bright, 0.25);
+}
+
+// --- Testimonio / cita ---
+.quote-card {
+  background: $white;
+  border-left: 4px solid $bright;
+  border-radius: 0 $radius-md $radius-md 0;
+  padding: $space-4 $space-5;
+  box-shadow: $shadow-sm;
+  height: 100%;
+
+  &__text {
+    font-style: italic;
+    color: $ink;
+  }
+
+  &__author {
+    @include annotation;
+    color: $slate;
+    margin-top: $space-3;
+    display: block;
+  }
+}

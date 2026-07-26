@@ -1,0 +1,18 @@
+// =========================================================
+// LUATEC — main.scss
+// Punto de entrada: importa variables, mixins y partials.
+// Compilar con: sass assets/scss/main.scss assets/css/main.css --style=compressed
+// =========================================================
+
+@use 'variables';
+@use 'mixins';
+@use 'base';
+@use 'header';
+@use 'hero';
+@use 'buttons';
+@use 'cards';
+@use 'forms';
+@use 'sections';
+@use 'footer';
+@use 'animations';
+@use 'responsive';
